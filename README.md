@@ -25,6 +25,7 @@ It offers X64 and X86 detour engines, transactional pattern-based hooks, executa
 - Context hooks, inline hooks, function clones, stateful assembly patches, and instruction walkers.
 - Managed-updatable native state for inexpensive reads from generated assembly.
 - Public runtime-assembled executable functions for X64 and X86.
+- Optional TinyCC-powered Inline C callbacks for X64 and X86 hooks.
 - Supports X86 cdecl, stdcall, fastcall, thiscall, GCC, Pascal, and custom register/stack layouts.
 - Supports X64 managed ABI and Microsoft `__vectorcall` intermediary stubs in both directions, including scalar, SIMD, HVA, and supported aggregate-return layouts on Windows and System V Linux.
 - Multi-targeted packages for `net10.0` and .NET Framework 4.8.
@@ -34,6 +35,7 @@ It offers X64 and X86 detour engines, transactional pattern-based hooks, executa
 ```shell
 dotnet add package RedBird
 dotnet add package RedBird.Extensions.CallingConventions
+dotnet add package RedBird.Extensions.InlineC
 ```
 
 The `RedBird` meta-package includes the main X64/X86 libraries and native backends. 
@@ -51,6 +53,7 @@ Every package can also be referenced separately:
 | `RedBird.Backends.PolyHook2` | Optional PolyHook2 backend with safe logical chaining |
 | `RedBird.Backends.MinHook` | Optional MinHook.NET backend |
 | `RedBird.Extensions.CallingConventions` | X86 convention and X64 vectorcall adapters |
+| `RedBird.Extensions.InlineC` | Optional Inline C callbacks compiled in-process with TinyCC |
 
 ## Example: assemble and detour a real function
 

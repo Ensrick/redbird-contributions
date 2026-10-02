@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/RedBird.Backends.PolyHook2/RedBird.Backends.PolyHook2.csproj" />
     <Project Path="src/RedBird.Extensions.CallingConventions/RedBird.Extensions.CallingConventions.csproj" />
+    <Project Path="src/RedBird.Extensions.InlineC/RedBird.Extensions.InlineC.csproj" />
     <Project Path="src/RedBird.X64.Tests/RedBird.X64.Tests.csproj" />
     <Project Path="src/RedBird.X64/RedBird.X64.csproj" />
     <Project Path="src/RedBird.X86.Tests/RedBird.X86.Tests.csproj" />

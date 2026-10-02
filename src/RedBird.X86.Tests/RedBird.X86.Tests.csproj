@@ -32,6 +32,7 @@
   <ItemGroup>
     <ProjectReference Include="..\RedBird.Core\RedBird.Core.csproj" />
     <ProjectReference Include="..\RedBird.Extensions.CallingConventions\RedBird.Extensions.CallingConventions.csproj" />
+    <ProjectReference Include="..\RedBird.Extensions.InlineC\RedBird.Extensions.InlineC.csproj" />
     <ProjectReference Include="..\RedBird.X86\RedBird.X86.csproj" />
     <ProjectReference Include="..\RedBird.Backends.NativeX86\RedBird.Backends.NativeX86.csproj" />
   </ItemGroup>

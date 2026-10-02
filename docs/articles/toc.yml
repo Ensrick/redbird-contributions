@@ -8,3 +8,5 @@
   href: calling-conventions.md
 - name: Executable functions
   href: executable-functions.md
+- name: Inline C
+  href: inline-c.md

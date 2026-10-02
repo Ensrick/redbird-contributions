@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RedBird.Extensions.InlineC</RootNamespace>
+    <AssemblyName>RedBird.Extensions.InlineC</AssemblyName>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <Title>RedBird.NET Inline C</Title>
+    <Description>Compile C source with TinyCC and call it from RedBird x86 and x64 inline hooks.</Description>
+    <PackageTags>Interop;Hooking;InlineC;TinyCC;x86;x64</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RedBird.Abstractions\RedBird.Abstractions.csproj" />
+    <ProjectReference Include="..\RedBird.Core\RedBird.Core.csproj" />
+    <ProjectReference Include="..\RedBird.X64\RedBird.X64.csproj" />
+    <ProjectReference Include="..\RedBird.X86\RedBird.X86.csproj" />
+    <PackageReference Include="Iced" />
+  </ItemGroup>
+
+  <!-- Optional native assets may be supplied by a distribution build. The managed loader also
+       accepts REDBIRD_LIBTCC_PATH and an explicit NativeLibraryPath. -->
+  <ItemGroup>
+    <None Include="runtimes\**\*" Pack="True" PackagePath="runtimes\%(RecursiveDir)%(Filename)%(Extension)" Condition="Exists('runtimes')" />
+  </ItemGroup>
+</Project>

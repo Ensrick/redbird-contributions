@@ -48,6 +48,7 @@
     <ProjectReference Include="..\RedBird.Backends.PolyHook2\RedBird.Backends.PolyHook2.csproj" />
     <ProjectReference Include="..\RedBird.Backends.MinHook\RedBird.Backends.MinHook.csproj" />
     <ProjectReference Include="..\RedBird.Extensions.CallingConventions\RedBird.Extensions.CallingConventions.csproj" />
+    <ProjectReference Include="..\RedBird.Extensions.InlineC\RedBird.Extensions.InlineC.csproj" />
     <ProjectReference Include="..\RedBird.X64\RedBird.X64.csproj" />
   </ItemGroup>
 

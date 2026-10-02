@@ -14,6 +14,7 @@ expected=(
   RedBird.Backends.PolyHook2
   RedBird.Backends.MinHook
   RedBird.Extensions.CallingConventions
+  RedBird.Extensions.InlineC
 )
 
 if ! command -v unzip >/dev/null 2>&1; then
