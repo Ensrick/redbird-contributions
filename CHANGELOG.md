@@ -1,3 +1,10 @@
+## [1.6.0](https://gitlab.com/Rawra/redbird/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+### Features
+
+* Add hook coverage info for native backend only ([e39555e](https://gitlab.com/Rawra/redbird/commit/e39555eb026b3ab0b2c6f38fd08bb36a8d200b57))
+* TinyC Extension module for x64, x86 ([fded775](https://gitlab.com/Rawra/redbird/commit/fded7757bf9819caf2fd9ba5ef2bdb1bb01b7ded))
+
 ## [1.5.0](https://gitlab.com/Rawra/redbird/compare/v1.4.0...v1.5.0) (2026-09-21)
 
 ### Features
