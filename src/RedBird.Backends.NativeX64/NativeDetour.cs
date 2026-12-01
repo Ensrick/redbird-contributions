@@ -15,7 +15,7 @@ namespace RedBird.Backends.NativeX64;
 /// <typeparam name="TFunction">Delegate matching the target's signature and calling convention.</typeparam>
 /// <remarks>
 /// </remarks>
-public sealed unsafe class NativeDetour<TFunction> : IDetour<TFunction> where TFunction : Delegate
+public sealed unsafe class NativeDetour<TFunction> : IDetour<TFunction>, IPatchFootprint where TFunction : Delegate
 {
     private readonly ILogger _logger;
     private readonly NativeDetourOptions _options;
@@ -177,6 +177,16 @@ public sealed unsafe class NativeDetour<TFunction> : IDetour<TFunction> where TF
 
     /// <summary>How many bytes of the prologue were displaced.</summary>
     public int DisplacedByteCount { get; }
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// The displaced prologue at <see cref="TargetAddress"/> (after thunk resolution), which the entry jump and its NOP tail overwrite.
+    /// The pointer slot of <see cref="DetourScheme.Indirect"/> lives in the engine's own stub memory and is not reported.
+    /// </remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => DisplacedByteCount == 0
+            ? []
+            : [new PatchedRange(TargetAddress, DisplacedByteCount, PatchedRangeKind.Overwritten)];
 
     /// <summary>Pointer slot allocated for <see cref="DetourScheme.Indirect"/>, or zero.</summary>
     public IntPtr PointerSlot { get; }

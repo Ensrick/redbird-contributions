@@ -15,7 +15,7 @@ namespace RedBird.X64.Hooks;
 /// <summary>
 /// Inline hook: overwrites instructions at the target with an absolute JMP into a generated stub.
 /// </summary>
-public sealed class X64InlineHook : IHook
+public sealed class X64InlineHook : IHook, IPatchFootprint
 {
     private const int Bitness = 64;
     private const int AbsoluteJumpSize = 14; // FF 25 00 00 00 00 | <8-byte absolute target>
@@ -75,6 +75,13 @@ public sealed class X64InlineHook : IHook
 
     /// <summary>Number of bytes displaced at the target.</summary>
     public int DisplacedByteCount => _displacedByteCount;
+
+    /// <inheritdoc/>
+    /// <remarks>The displaced instructions, which the absolute jump and its NOP tail overwrite.</remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => _targetAddress == 0 || _displacedByteCount == 0
+            ? []
+            : [new PatchedRange(_targetAddress, _displacedByteCount, PatchedRangeKind.Overwritten)];
 
     // -------------------------------------------------------------------------
     // Decoding

@@ -50,7 +50,7 @@ public delegate bool FunctionClonePatchPredicate(Instruction instruction);
 /// branch target inside the function.
 /// </para>
 /// </summary>
-public sealed class X86FunctionCloneHook : IHook
+public sealed class X86FunctionCloneHook : IHook, IPatchFootprint
 {
     private const int Bitness = 32;
 
@@ -133,6 +133,31 @@ public sealed class X86FunctionCloneHook : IHook
 
     /// <summary>Instructions decoded from the original function.</summary>
     public IReadOnlyList<Instruction> FunctionInstructions => _function.Instructions;
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// The entry redirect is <see cref="PatchedRangeKind.Overwritten"/>; the rest of the original function is <see cref="PatchedRangeKind.Shadowed"/>, because
+    /// callers entering at the top run the clone instead. Code that jumps into the middle of the original body from outside still reaches it, so the shadowing is about the
+    /// normal entry path only. Empty until <see cref="Compile"/> has run.
+    /// </remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+    {
+        get
+        {
+            if (_entryPatchLength == 0)
+                return [];
+
+            int shadowedLength = _function.ByteLength - _entryPatchLength;
+            if (shadowedLength <= 0)
+                return [new PatchedRange(_functionAddress, _entryPatchLength, PatchedRangeKind.Overwritten)];
+
+            return
+            [
+                new PatchedRange(_functionAddress, _entryPatchLength, PatchedRangeKind.Overwritten),
+                new PatchedRange(_functionAddress + (UInt64)_entryPatchLength, shadowedLength, PatchedRangeKind.Shadowed),
+            ];
+        }
+    }
 
     // -------------------------------------------------------------------------
     // Compilation

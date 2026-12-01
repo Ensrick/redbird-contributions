@@ -19,7 +19,7 @@ namespace RedBird.X64.Hooks;
 /// When the assembled body is shorter than the instructions it lands on, the patch rounds the overwritten range up to the next whole-instruction boundary and pads the remainder with <c>NOP</c>.
 /// </para>
 /// </summary>
-public sealed class X64AssemblyPatch : IHook
+public sealed class X64AssemblyPatch : IHook, IPatchFootprint
 {
     private const int Bitness = 64;
     private const int MaxInstructionLength = 15;
@@ -90,6 +90,13 @@ public sealed class X64AssemblyPatch : IHook
 
     /// <summary>Total bytes overwritten at the target, including NOP padding. Valid from <see cref="HookState.Prepared"/> on.</summary>
     public int OverwrittenByteCount => _overwrittenByteCount;
+
+    /// <inheritdoc/>
+    /// <remarks>The body plus its NOP padding to the next instruction boundary. Empty until <see cref="Generate"/> has run.</remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => _targetAddress == 0 || _overwrittenByteCount == 0
+            ? []
+            : [new PatchedRange(_targetAddress, _overwrittenByteCount, PatchedRangeKind.Overwritten)];
 
     // -------------------------------------------------------------------------
     // Generation (prepare phase, nothing is written to the target here)

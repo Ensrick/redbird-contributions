@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Iced.Intel;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using RedBird.Abstractions.Hooks;
 using RedBird.Core.Memory;
 using RedBird.X64.Assembly;
 
@@ -12,7 +14,7 @@ namespace RedBird.X64.Hooks;
 /// Retargets an existing x64 near, short or RIP-relative indirect jump and restores its original bytes on undo. 
 /// Memory protection and instruction-cache handling are delegated to the shared Windows/POSIX code-patching layer.
 /// </summary>
-public sealed unsafe class X64JmpTargetPatch : IDisposable
+public sealed unsafe class X64JmpTargetPatch : IDisposable, IPatchFootprint
 {
     private const int NearJumpSize = 5;
     private const int ShortJumpSize = 2;
@@ -56,6 +58,16 @@ public sealed unsafe class X64JmpTargetPatch : IDisposable
     public bool IsApplied => _applied;
     public JmpEncoding Encoding => _encoding;
     public UInt64 PointerSlotAddress => _pointerSlot;
+
+    /// <inheritdoc/>
+    /// <remarks>
+    /// The jump instruction for relative encodings (5 bytes, also for a short jump, which may be promoted to a near jump over its padding), or the 8-byte pointer slot for <see cref="JmpEncoding.IndirectAbsolute"/>.
+    /// Known from construction on, before <see cref="Apply"/>.
+    /// </remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => _encoding == JmpEncoding.IndirectAbsolute
+            ? [new PatchedRange(_pointerSlot, sizeof(UInt64), PatchedRangeKind.Overwritten)]
+            : [new PatchedRange(_jumpAddress, NearJumpSize, PatchedRangeKind.Overwritten)];
 
     public void Apply(UInt64 newTarget)
     {

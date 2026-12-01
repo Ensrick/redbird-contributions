@@ -15,7 +15,7 @@ namespace RedBird.X86.Hooks;
 /// <summary>
 /// A 32-bit inline hook that replaces whole instructions with a five-byte near jump and executes a caller-generated intermediary stub before returning to the original function.
 /// </summary>
-public sealed class X86InlineHook : IHook
+public sealed class X86InlineHook : IHook, IPatchFootprint
 {
     private const int Bitness = 32;
     private readonly ILogger _logger;
@@ -56,6 +56,13 @@ public sealed class X86InlineHook : IHook
     public bool IsInstalled => State == HookState.Installed;
     public IntPtr StubAddress => _stubAddress;
     public int DisplacedByteCount => _displacedByteCount;
+
+    /// <inheritdoc/>
+    /// <remarks>The displaced instructions, which the near jump and its NOP tail overwrite.</remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => _targetAddress == 0 || _displacedByteCount == 0
+            ? []
+            : [new PatchedRange(_targetAddress, _displacedByteCount, PatchedRangeKind.Overwritten)];
     public ReadOnlySpan<Instruction> OverwrittenInstructions => _overwrittenInstructions;
 
     public void Generate(InlineHookGenerator generator)

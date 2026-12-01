@@ -156,6 +156,30 @@ public sealed unsafe class X86UtilityAndHookTests
     }
 
     [Fact]
+    public void JumpTargetPatch_FootprintIsTheRel32Jump()
+    {
+        using ExecutableRegion region = ExecutableRegion.JumpFixture();
+        using X86JmpTargetPatch patch = new(region.Address);
+
+        PatchedRange range = Assert.Single(patch.PatchedRanges);
+        Assert.Equal(region.Address, range.Address);
+        Assert.Equal(5, range.Length);
+        Assert.Equal(PatchedRangeKind.Overwritten, range.Kind);
+    }
+
+    [Fact]
+    public void JumpTargetPatch_FootprintIsThePointerSlotForIndirectJumps()
+    {
+        using ExecutableRegion region = ExecutableRegion.IndirectJumpFixture();
+        using X86JmpTargetPatch patch = new(region.Address);
+
+        PatchedRange range = Assert.Single(patch.PatchedRanges);
+        Assert.Equal(patch.PointerSlotAddress, range.Address);
+        Assert.Equal(sizeof(UInt32), range.Length);
+        Assert.Equal(PatchedRangeKind.Overwritten, range.Kind);
+    }
+
+    [Fact]
     public void FunctionCloneHook_InjectsAtMatchedInstructionAndRestoresEntry()
     {
         using ExecutableRegion region = ExecutableRegion.AddFunction();

@@ -10,7 +10,7 @@ using RedBird.Core.Memory;
 namespace RedBird.Backends.NativeX86;
 
 /// <summary>A managed x86 detour with a relocated-original trampoline.</summary>
-public sealed unsafe class X86Detour<TFunction> : IDetour<TFunction> where TFunction : Delegate
+public sealed unsafe class X86Detour<TFunction> : IDetour<TFunction>, IPatchFootprint where TFunction : Delegate
 {
     private readonly ILogger _logger;
     private readonly X86DetourOptions _options;
@@ -137,6 +137,13 @@ public sealed unsafe class X86Detour<TFunction> : IDetour<TFunction> where TFunc
 
     /// <summary>Number of whole prologue bytes displaced.</summary>
     public int DisplacedByteCount { get; }
+
+    /// <inheritdoc/>
+    /// <remarks>The displaced prologue at <see cref="TargetAddress"/> (after thunk resolution), which the entry jump and its NOP tail overwrite.</remarks>
+    public IReadOnlyList<PatchedRange> PatchedRanges
+        => DisplacedByteCount == 0
+            ? []
+            : [new PatchedRange(TargetAddress, DisplacedByteCount, PatchedRangeKind.Overwritten)];
 
     /// <summary>Known managed-engine layer depth at this address.</summary>
     public int ChainDepth { get; private set; }
